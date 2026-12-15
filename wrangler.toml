@@ -1,0 +1,15 @@
+name = "himatubushi-chat"
+main = "index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# HTMLページは index.js に埋め込み済みのため、静的ファイル（assets）設定は不要です。
+
+# マッチング管理用 Durable Object
+[[durable_objects.bindings]]
+name = "CHAT_HUB"
+class_name = "ChatHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatHub"]
